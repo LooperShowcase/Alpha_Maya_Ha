@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hip Hop Dance Crew Studio</title>
+    <!-- Tailwind CSS for modern UI styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Permanent+Marker&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #2b0202; /* Rich Burgundy background */
+            color: #ffffff;
+            overflow-x: hidden;
+            touch-action: manipulation;
+        }
+        .graffiti-font {
+            font-family: 'Permanent Marker', cursive;
+        }
+        
+        /* Realistic Pro Studio Environment Styling */
+        .studio-wall {
+            background: linear-gradient(135deg, #420303 0%, #1a0000 100%);
+            background-image: 
+                radial-gradient(circle at 50% 20%, rgba(255, 160, 50, 0.12) 0%, transparent 70%),
+                repeating-linear-gradient(0deg, transparent, transparent 50px, rgba(0,0,0,0.2) 50px, rgba(0,0,0,0.2) 51px);
+            box-shadow: inset 0 0 100px rgba(0,0,0,0.95);
+        }
+
+        .studio-floor {
+            background: linear-gradient(180deg, #1f0101 0%, #0d0000 100%);
+            background-image: 
+                linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px),
+                linear-gradient(0deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 50px 25px;
+            border-top: 3px solid rgba(245, 158, 11, 0.4);
+        }
+
+        /* Studio Wall Mirrors */
+        .mirror-panel {
+            background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 50%, rgba(255,255,255,0.06) 100%);
+            border: 2px solid rgba(255, 215, 0, 0.25);
+            box-shadow: inset 0 0 25px rgba(0,0,0,0.8), 0 0 15px rgba(255,255,255,0.05);
+        }
+
+        /* Character Animations simulating real hip hop dancing */
+        @keyframes bounceIdle {
+            0%, 100% { transform: translateY(0) scaleY(1); }
+            50% { transform: translateY(-8px) scaleY(1.02); }
+        }
+
+        @keyframes topRockReal {
+            0% { transform: translateX(0) rotate(0deg) scale(1); }
+            20% { transform: translateX(-10px) rotate(-4deg) scale(1.03); }
+            60% { transform: translateX(10px) rotate(4deg) scale(1.03); }
+            100% { transform: translateX(0) rotate(0deg) scale(1); }
+        }
+
+        @keyframes windmillReal {
+            0% { transform: translateY(0) rotate(0deg) scale(1); }
+            25% { transform: translateY(-12px) rotate(-15deg) scale(0.95); }
+            50% { transform: translateY(5px) rotate(180deg) scale(0.9); }
+            75% { transform: translateY(-12px) rotate(270deg) scale(0.95); }
+            100% { transform: translateY(0) rotate(360deg) scale(1); }
+        }
+
+        @keyframes freezeReal {
+            0% { transform: translateY(0) scale(1); }
+            30% { transform: translateY(-18px) rotate(-10deg) scale(1.08); filter: drop-shadow(0 15px 15px rgba(236, 72, 153, 0.6)); }
+            70% { transform: translateY(-18px) rotate(-10deg) scale(1.08); filter: drop-shadow(0 15px 15px rgba(236, 72, 153, 0.6)); }
+            100% { transform: translateY(0) scale(1); }
+        }
+
+        @keyframes waveReal {
+            0%, 100% { transform: skewX(0deg) scale(1); }
+            33% { transform: skewX(-14deg) scaleY(0.96) translateY(4px); }
+            66% { transform: skewX(14deg) scaleY(0.96) translateY(-4px); }
+        }
+
+        .anim-idle { animation: bounceIdle 1.4s infinite ease-in-out; }
+        .anim-toprock { animation: topRockReal 0.45s infinite ease-in-out; }
+        .anim-windmill { animation: windmillReal 0.55s infinite linear; }
+        .anim-freeze { animation: freezeReal 0.75s infinite ease-in-out; }
+        .anim-wave { animation: waveReal 0.55s infinite ease-in-out; }
+
+        @keyframes pulseGlow {
+            0%, 100% { filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.5)); }
+            50% { filter: drop-shadow(0 0 22px rgba(236, 72, 153, 0.8)); }
+        }
+        .glow-fx { animation: pulseGlow 2s infinite; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between select-none">
+    <ul>
+        <li><a href="index.html" class="text-gray-300 hover:text-amber-400 transition-colors">Home (dancing) </a></li>
+    <li><a href="danceMe.html" class="text-gray-300 hover:text-amber-400 transition-colors">Dance Me</a></li>
+    <li><a href="game.html" class="text-amber-400 border-b-2 border-rose-500 pb-1">Game</a></li>
+    </ul>
+
+    <!-- Header / Navbar -->
+    <header class="w-full py-3 px-6 bg-black/60 backdrop-blur-md flex justify-between items-center border-b border-rose-900/70 z-20 shadow-lg">
+        <div class="flex items-center space-x-3">
+            <div class="bg-gradient-to-tr from-rose-600 to-amber-500 p-2.5 rounded-2xl text-white shadow-lg shadow-rose-600/40">
+                <i class="fa-solid fa-headphones text-xl"></i>
+            </div>
+            <div>
+                <h1 class="graffiti-font text-2xl md:text-3xl tracking-wider text-amber-400 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
+                    HIP HOP STUDIO
+                </h1>
+                <p class="text-[10px] text-rose-300 font-bold uppercase tracking-widest">Burgundy Dance Academy &bull; Pro Edition</p>
+            </div>
+        </div>
+        <div class="flex items-center space-x-4 bg-black/70 px-4 py-2 rounded-full border border-rose-800/80 shadow-inner">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-star text-amber-400 animate-bounce"></i>
+                <span class="text-xs md:text-sm font-bold text-gray-200">Score: <span id="scoreVal" class="text-amber-400 font-black">0</span></span>
+            </div>
+            <div class="h-4 w-[1px] bg-rose-800"></div>
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-fire text-rose-500"></i>
+                <span class="text-xs md:text-sm font-bold text-gray-200">Combo: <span id="comboVal" class="text-rose-400 font-black">0x</span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Game Arena -->
+    <main class="flex-1 flex flex-col items-center justify-center p-3 relative max-w-5xl mx-auto w-full">
+        
+        <!-- Studio Stage Container -->
+        <div class="w-full rounded-3xl studio-wall border-4 border-rose-900/90 shadow-[0_25px_60px_rgba(0,0,0,0.9)] p-4 md:p-6 relative flex flex-col items-center min-h-[500px] justify-between overflow-hidden">
+            
+            <!-- Studio Wall Large Mirrors -->
+            <div class="absolute top-4 inset-x-8 h-32 mirror-panel rounded-2xl pointer-events-none flex justify-around items-center px-6 opacity-60">
+                <div class="w-32 h-16 bg-amber-400/10 rounded-full blur-xl"></div>
+                <div class="w-48 h-16 bg-pink-500/10 rounded-full blur-xl"></div>
+                <div class="w-32 h-16 bg-amber-400/10 rounded-full blur-xl"></div>
+            </div>
+
+            <!-- Top Stage Status Bar -->
+            <div class="flex justify-between w-full items-center z-10 px-2">
+                <div class="bg-black/70 backdrop-blur px-3.5 py-1.5 rounded-full border border-rose-900 flex items-center space-x-2 shadow-md">
+                    <span class="inline-block w-3 h-3 rounded-full bg-emerald-500 animate-ping"></span>
+                    <span id="gameModeText" class="text-xs font-bold uppercase tracking-wider text-rose-300">Studio Jam Ready</span>
+                </div>
+                <div id="roundInfo" class="graffiti-font text-amber-400 text-base md:text-lg tracking-wider drop-shadow">
+                    STAGE 1: CYPHERS
+                </div>
+            </div>
+
+            <!-- Dance Floor & Real Character Dancers -->
+            <div class="w-full studio-floor rounded-2xl py-6 px-4 my-2 z-10 flex flex-wrap justify-around items-center gap-6 min-h-[290px] shadow-inner">
+                
+                <!-- Teacher / Master B-Boy K -->
+                <div class="flex flex-col items-center transition-all duration-300">
+                    <span class="text-[11px] uppercase tracking-wider bg-rose-950/90 text-rose-200 px-3 py-1 rounded-full mb-3 font-bold shadow-md border border-rose-700/60">
+                        <i class="fa-solid fa-chalkboard-user mr-1 text-amber-400"></i> Teacher "B-Boy K"
+                    </span>
+                    <div id="teacherContainer" class="w-32 h-44 md:w-36 md:h-48 bg-gradient-to-b from-rose-900/95 to-black/95 rounded-2xl flex flex-col items-center justify-center border-2 border-amber-400/70 shadow-2xl relative glow-fx anim-idle">
+                        <div class="absolute -top-3 bg-amber-500 text-black text-[9px] font-black px-2.5 py-0.5 rounded-full uppercase shadow">Lead Master</div>
+                        <!-- Real Character Avatar Representation -->
+                        <div class="text-6xl md:text-7xl mb-2 filter drop-shadow-[0_10px_10px_rgba(0,0,0,0.8)]" id="teacherAvatar">🧢🕺🏾</div>
+                        <div id="teacherMoveName" class="text-[11px] font-black text-amber-300 text-center px-1 uppercase tracking-tight">READY</div>
+                    </div>
+                </div>
+
+                <!-- Dancer 1: Mia -->
+                <div class="flex flex-col items-center transition-all duration-300">
+                    <span class="text-[11px] uppercase tracking-wider bg-pink-950/90 text-pink-200 px-3 py-1 rounded-full mb-3 font-bold shadow-md border border-pink-800/60">
+                        <i class="fa-solid fa-bolt mr-1 text-pink-400"></i> Pro Girl "Mia"
+                    </span>
+                    <div id="dancer1Container" class="w-32 h-44 md:w-36 md:h-48 bg-gradient-to-b from-pink-950/95 to-black/95 rounded-2xl flex flex-col items-center justify-center border-2 border-pink-500/70 shadow-2xl relative anim-idle">
+                        <div class="absolute -top-3 bg-pink-600 text-white text-[9px] font-black px-2.5 py-0.5 rounded-full uppercase shadow">Crew Star</div>
+                        <div class="text-6xl md:text-7xl mb-2 filter drop-shadow-[0_10px_10px_rgba(0,0,0,0.8)]" id="dancer1Avatar">🎧👩🏽‍🎤</div>
+                        <div id="dancer1Move" class="text-[11px] font-black text-pink-300 text-center px-1 uppercase tracking-tight">STANDBY</div>
+                    </div>
+                </div>
+
+                <!-- Dancer 2: Zoe -->
+                <div class="flex flex-col items-center transition-all duration-300">
+                    <span class="text-[11px] uppercase tracking-wider bg-purple-950/90 text-purple-200 px-3 py-1 rounded-full mb-3 font-bold shadow-md border border-purple-800/60">
+                        <i class="fa-solid fa-fire mr-1 text-purple-400"></i> Pro Girl "Zoe"
+                    </span>
+                    <div id="dancer2Container" class="w-32 h-44 md:w-36 md:h-48 bg-gradient-to-b from-purple-950/95 to-black/95 rounded-2xl flex flex-col items-center justify-center border-2 border-purple-500/70 shadow-2xl relative anim-idle">
+                        <div class="absolute -top-3 bg-purple-600 text-white text-[9px] font-black px-2.5 py-0.5 rounded-full uppercase shadow">Crew Star</div>
+                        <div class="text-6xl md:text-7xl mb-2 filter drop-shadow-[0_10px_10px_rgba(0,0,0,0.8)]" id="dancer2Avatar">🕶️👩🏼‍🦱</div>
+                        <div id="dancer2Move" class="text-[11px] font-black text-purple-300 text-center px-1 uppercase tracking-tight">STANDBY</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Feedback / Action Prompt Box -->
+            <div id="feedbackBox" class="w-full max-w-md bg-black/80 border border-rose-800/60 backdrop-blur rounded-2xl p-3 text-center z-10 shadow-xl flex flex-col items-center justify-center min-h-[85px]">
+                <div id="instructionText" class="text-sm md:text-base font-bold text-gray-200">
+                    Hit <span class="text-amber-400 font-black">"START SESSION"</span> to begin studio training!
+                </div>
+                <div id="timingIndicator" class="w-full bg-gray-900 h-2 rounded-full mt-2 overflow-hidden hidden border border-rose-900">
+                    <div id="timingBar" class="bg-gradient-to-r from-amber-400 to-rose-500 h-full w-full transition-all duration-100"></div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Dance Move Controls / Buttons -->
+        <div class="w-full grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 z-10 max-w-3xl">
+            <!-- Move 1 -->
+            <button onclick="handleMoveInput(0)" class="group relative overflow-hidden bg-gradient-to-br from-rose-700 to-rose-900 hover:from-rose-600 hover:to-rose-800 text-white font-bold py-3.5 px-4 rounded-2xl shadow-xl border border-rose-500/40 transition transform active:scale-95 flex flex-col items-center justify-center">
+                <div class="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition"></div>
+                <span class="text-2xl mb-1 filter drop-shadow">⚡</span>
+                <span class="text-sm font-black tracking-wide">TOPROCK</span>
+                <span class="text-[10px] text-rose-200 mt-0.5">Key: A / Tap</span>
+            </button>
+
+            <!-- Move 2 -->
+            <button onclick="handleMoveInput(1)" class="group relative overflow-hidden bg-gradient-to-br from-amber-600 to-amber-800 hover:from-amber-500 hover:to-amber-700 text-white font-bold py-3.5 px-4 rounded-2xl shadow-xl border border-amber-400/40 transition transform active:scale-95 flex flex-col items-center justify-center">
+                <div class="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition"></div>
+                <span class="text-2xl mb-1 filter drop-shadow">🌀</span>
+                <span class="text-sm font-black tracking-wide">WINDMILL</span>
+                <span class="text-[10px] text-amber-200 mt-0.5">Key: S / Tap</span>
+            </button>
+
+            <!-- Move 3 -->
+            <button onclick="handleMoveInput(2)" class="group relative overflow-hidden bg-gradient-to-br from-pink-700 to-pink-900 hover:from-pink-600 hover:to-pink-800 text-white font-bold py-3.5 px-4 rounded-2xl shadow-xl border border-pink-400/40 transition transform active:scale-95 flex flex-col items-center justify-center">
+                <div class="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition"></div>
+                <span class="text-2xl mb-1 filter drop-shadow">❄️</span>
+                <span class="text-sm font-black tracking-wide">FREEZE</span>
+                <span class="text-[10px] text-pink-200 mt-0.5">Key: D / Tap</span>
+            </button>
+
+            <!-- Move 4 -->
+            <button onclick="handleMoveInput(3)" class="group relative overflow-hidden bg-gradient-to-br from-purple-700 to-purple-900 hover:from-purple-600 hover:to-purple-800 text-white font-bold py-3.5 px-4 rounded-2xl shadow-xl border border-purple-400/40 transition transform active:scale-95 flex flex-col items-center justify-center">
+                <div class="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition"></div>
+                <span class="text-2xl mb-1 filter drop-shadow">🌊</span>
+                <span class="text-sm font-black tracking-wide">BODY WAVE</span>
+                <span class="text-[10px] text-purple-200 mt-0.5">Key: F / Tap</span>
+            </button>
+        </div>
+
+        <!-- Main Action Buttons -->
+        <div class="flex flex-wrap justify-center gap-4 mt-5 z-10">
+            <button id="startBtn" onclick="startGame()" class="bg-gradient-to-r from-amber-500 to-rose-600 hover:from-amber-400 hover:to-rose-500 text-black font-black uppercase tracking-wider py-3 px-8 rounded-full shadow-[0_0_25px_rgba(245,158,11,0.5)] transition transform hover:scale-105 active:scale-95 text-sm flex items-center space-x-2">
+                <i class="fa-solid fa-play"></i>
+                <span>Start Session</span>
+            </button>
+            <button onclick="openMovesModal()" class="bg-black/70 hover:bg-black/90 text-rose-300 hover:text-white font-bold uppercase tracking-wider py-3 px-6 rounded-full border border-rose-800/80 transition shadow-lg text-sm flex items-center space-x-2">
+                <i class="fa-solid fa-book-open"></i>
+                <span>Dance Dictionary</span>
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full py-3 text-center text-xs text-rose-300/70 border-t border-rose-900/50 bg-black/50">
+        Hip Hop Dance Studio &bull; Burgundy Pro Edition &bull; Keep Grooving!
+    </footer>
+
+    <!-- Dance Dictionary Modal -->
+    <div id="movesModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-gradient-to-b from-[#320202] to-black border-2 border-rose-800 max-w-lg w-full rounded-3xl p-6 shadow-2xl relative">
+            <div class="flex justify-between items-center mb-4 border-b border-rose-900 pb-3">
+                <h3 class="graffiti-font text-2xl text-amber-400 flex items-center space-x-2">
+                    <i class="fa-solid fa-book-bookmark text-rose-500 mr-2"></i> Studio Move Book
+                </h3>
+                <button onclick="closeMovesModal()" class="text-rose-400 hover:text-white text-xl p-2 rounded-full hover:bg-rose-900/50 transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="space-y-4 max-h-[60vh] overflow-y-auto pr-2 text-gray-200 text-sm">
+                <div class="bg-rose-950/50 p-3 rounded-xl border border-rose-900/60 flex items-start space-x-3">
+                    <span class="text-3xl">⚡</span>
+                    <div>
+                        <h4 class="font-bold text-amber-400">1. Toprock (Key: A)</h4>
+                        <p class="text-xs text-gray-300 mt-1">Foundational upright rhythm footwork performed energetically to set the groove.</p>
+                    </div>
+                </div>
+                <div class="bg-rose-950/50 p-3 rounded-xl border border-rose-900/60 flex items-start space-x-3">
+                    <span class="text-3xl">🌀</span>
+                    <div>
+                        <h4 class="font-bold text-amber-400">2. Windmill (Key: S)</h4>
+                        <p class="text-xs text-gray-300 mt-1">A dynamic power move spinning continuously on the upper back and chest.</p>
+                    </div>
+                </div>
+                <div class="bg-rose-950/50 p-3 rounded-xl border border-rose-900/60 flex items-start space-x-3">
+                    <span class="text-3xl">❄️</span>
+                    <div>
+                        <h4 class="font-bold text-amber-400">3. Freeze (Key: D)</h4>
+                        <p class="text-xs text-gray-300 mt-1">A striking acrobatic pose where dancers hold precise motionless balance.</p>
+                    </div>
+                </div>
+                <div class="bg-rose-950/50 p-3 rounded-xl border border-rose-900/60 flex items-start space-x-3">
+                    <span class="text-3xl">🌊</span>
+                    <div>
+                        <h4 class="font-bold text-amber-400">4. Body Wave (Key: F)</h4>
+                        <p class="text-xs text-gray-300 mt-1">A fluid ripple motion passing smoothly through the body.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-6 text-center">
+                <button onclick="closeMovesModal()" class="bg-rose-700 hover:bg-rose-600 text-white font-bold px-6 py-2 rounded-full shadow transition">Got it!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Custom Modal -->
+    <div id="customModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-gradient-to-b from-[#320202] to-black border-2 border-amber-500 max-w-sm w-full rounded-3xl p-6 shadow-2xl text-center">
+            <div class="w-16 h-16 bg-amber-500/20 text-amber-400 rounded-full flex items-center justify-center text-3xl mx-auto mb-4 border border-amber-500/50 glow-fx" id="modalIcon">
+                🏆
+            </div>
+            <h3 id="modalTitle" class="graffiti-font text-2xl text-amber-400 mb-2">SESSION COMPLETE!</h3>
+            <p id="modalDesc" class="text-sm text-gray-300 mb-6">Fantastic performance in the studio!</p>
+            <button onclick="closeCustomModal()" class="bg-gradient-to-r from-amber-500 to-rose-600 text-black font-black uppercase py-3 px-8 rounded-full shadow-lg hover:opacity-95 transition">Awesome!</button>
+        </div>
+    </div>
+
+    <!-- Game Logic Script -->
+    <script>
+        // Move data definitions with real character sprites & animations
+        const moves = [
+            { name: "TOPROCK", teacherSprite: "🧢🕺🏾", girl1Sprite: "🎧👩🏽‍🎤", girl2Sprite: "🕶️👩🏼‍🦱", animClass: "anim-toprock" },
+            { name: "WINDMILL", teacherSprite: "🧢💫", girl1Sprite: "🎧💫", girl2Sprite: "🕶️💫", animClass: "anim-windmill" },
+            { name: "FREEZE", teacherSprite: "🧢🧊", girl1Sprite: "🎧🧊", girl2Sprite: "🕶️🧊", animClass: "anim-freeze" },
+            { name: "BODY WAVE", teacherSprite: "🧢〰️", girl1Sprite: "🎧〰️", girl2Sprite: "🕶️〰️", animClass: "anim-wave" }
+        ];
+
+        let gameState = {
+            isPlaying: false,
+            score: 0,
+            combo: 0,
+            round: 1,
+            currentMoveIndex: 0,
+            timer: null,
+            timeRemaining: 100,
+            roundTarget: 5,
+            movesCompletedInRound: 0
+        };
+
+        // DOM Element references
+        const scoreVal = document.getElementById('scoreVal');
+        const comboVal = document.getElementById('comboVal');
+        const instructionText = document.getElementById('instructionText');
+        const teacherMoveName = document.getElementById('teacherMoveName');
+        const teacherAvatar = document.getElementById('teacherAvatar');
+        const teacherContainer = document.getElementById('teacherContainer');
+        const dancer1Avatar = document.getElementById('dancer1Avatar');
+        const dancer1Move = document.getElementById('dancer1Move');
+        const dancer1Container = document.getElementById('dancer1Container');
+        const dancer2Avatar = document.getElementById('dancer2Avatar');
+        const dancer2Move = document.getElementById('dancer2Move');
+        const dancer2Container = document.getElementById('dancer2Container');
+        const gameModeText = document.getElementById('gameModeText');
+        const roundInfo = document.getElementById('roundInfo');
+        const timingIndicator = document.getElementById('timingIndicator');
+        const timingBar = document.getElementById('timingBar');
+        const startBtn = document.getElementById('startBtn');
+
+        // Keyboard event listeners
+        window.addEventListener('keydown', (e) => {
+            if (!gameState.isPlaying) return;
+            const key = e.key.toLowerCase();
+            if (key === 'a') handleMoveInput(0);
+            if (key === 's') handleMoveInput(1);
+            if (key === 'd') handleMoveInput(2);
+            if (key === 'f') handleMoveInput(3);
+        });
+
+        function startGame() {
+            gameState.isPlaying = true;
+            gameState.score = 0;
+            gameState.combo = 0;
+            gameState.round = 1;
+            gameState.movesCompletedInRound = 0;
+            gameState.roundTarget = 5;
+
+            scoreVal.textContent = gameState.score;
+            comboVal.textContent = gameState.combo + 'x';
+            startBtn.innerHTML = '<i class="fa-solid fa-rotate-right"></i> Restart Session';
+            timingIndicator.classList.remove('hidden');
+
+            nextDanceStep();
+        }
+
+        function setCharacterAnimation(animClass) {
+            teacherContainer.className = `w-32 h-44 md:w-36 md:h-48 bg-gradient-to-b from-rose-900/95 to-black/95 rounded-2xl flex flex-col items-center justify-center border-2 border-amber-400/70 shadow-2xl relative glow-fx ${animClass}`;
+            dancer1Container.className = `w-32 h-44 md:w-36 md:h-48 bg-gradient-to-b from-pink-950/95 to-black/95 rounded-2xl flex flex-col items-center justify-center border-2 border-pink-500/70 shadow-2xl relative ${animClass}`;
+            dancer2Container.className = `w-32 h-44 md:w-36 md:h-48 bg-gradient-to-b from-purple-950/95 to-black/95 rounded-2xl flex flex-col items-center justify-center border-2 border-purple-500/70 shadow-2xl relative ${animClass}`;
+        }
+
+        function resetToIdleAnimation() {
+            teacherContainer.className = "w-32 h-44 md:w-36 md:h-48 bg-gradient-to-b from-rose-900/95 to-black/95 rounded-2xl flex flex-col items-center justify-center border-2 border-amber-400/70 shadow-2xl relative glow-fx anim-idle";
+            dancer1Container.className = "w-32 h-44 md:w-36 md:h-48 bg-gradient-to-b from-pink-950/95 to-black/95 rounded-2xl flex flex-col items-center justify-center border-2 border-pink-500/70 shadow-2xl relative anim-idle";
+            dancer2Container.className = "w-32 h-44 md:w-36 md:h-48 bg-gradient-to-b from-purple-950/95 to-black/95 rounded-2xl flex flex-col items-center justify-center border-2 border-purple-500/70 shadow-2xl relative anim-idle";
+        }
+
+        function nextDanceStep() {
+            if (!gameState.isPlaying) return;
+
+            resetToIdleAnimation();
+
+            // Pick a random move for the teacher
+            gameState.currentMoveIndex = Math.floor(Math.random() * moves.length);
+            const activeMove = moves[gameState.currentMoveIndex];
+
+            // Teacher demonstrates move
+            teacherAvatar.textContent = activeMove.teacherSprite;
+            teacherMoveName.textContent = activeMove.name;
+
+            // Girls ready state
+            dancer1Avatar.textContent = "🎧👩🏽‍🎤";
+            dancer1Move.textContent = "WATCHING";
+            dancer2Avatar.textContent = "🕶️👩🏼‍🦱";
+            dancer2Move.textContent = "WATCHING";
+
+            instructionText.innerHTML = `Teacher <span class="text-amber-400 font-bold">B-Boy K</span> shows <span class="text-rose-400 font-black">${activeMove.name}</span>! Match their moves!`;
+            gameModeText.textContent = `Stage ${gameState.round} - Studio Jam`;
+            roundInfo.textContent = `PROGRESS: ${gameState.movesCompletedInRound}/${gameState.roundTarget}`;
+
+            // Reset and start countdown timer bar
+            gameState.timeRemaining = 100;
+            timingBar.style.width = '100%';
+            
+            if (gameState.timer) clearInterval(gameState.timer);
+
+            let speedStep = Math.max(1, 3 - (gameState.round * 0.3));
+            gameState.timer = setInterval(() => {
+                gameState.timeRemaining -= speedStep;
+                timingBar.style.width = gameState.timeRemaining + '%';
+
+                if (gameState.timeRemaining <= 0) {
+                    clearInterval(gameState.timer);
+                    handleMiss();
+                }
+            }, 100);
+        }
+
+        function handleMoveInput(inputIndex) {
+            if (!gameState.isPlaying) return;
+
+            clearInterval(gameState.timer);
+
+            if (inputIndex === gameState.currentMoveIndex) {
+                // Correct Move!
+                gameState.combo++;
+                const points = 100 * gameState.combo;
+                gameState.score += points;
+                gameState.movesCompletedInRound++;
+
+                scoreVal.textContent = gameState.score;
+                comboVal.textContent = gameState.combo + 'x';
+
+                // Crew and teacher sync moves!
+                const moveData = moves[inputIndex];
+                teacherAvatar.textContent = moveData.teacherSprite;
+                dancer1Avatar.textContent = moveData.girl1Sprite;
+                dancer1Move.textContent = moveData.name;
+                dancer2Avatar.textContent = moveData.girl2Sprite;
+                dancer2Move.textContent = moveData.name;
+
+                setCharacterAnimation(moveData.animClass);
+
+                instructionText.innerHTML = `<span class="text-emerald-400 font-bold">🔥 PERFECT SYNC!</span> +${points} pts`;
+
+                // Check round progression
+                if (gameState.movesCompletedInRound >= gameState.roundTarget) {
+                    gameState.round++;
+                    gameState.movesCompletedInRound = 0;
+                    gameState.roundTarget += 2;
+                    
+                    if (gameState.round > 4) {
+                        endGame(true);
+                        return;
+                    }
+                }
+
+                setTimeout(nextDanceStep, 950);
+            } else {
+                // Wrong Move!
+                gameState.combo = 0;
+                comboVal.textContent = gameState.combo + 'x';
+                instructionText.innerHTML = `<span class="text-rose-500 font-bold">❌ OUT OF STEP!</span> Try again!`;
+                
+                setTimeout(nextDanceStep, 1000);
+            }
+        }
+
+        function handleMiss() {
+            gameState.combo = 0;
+            comboVal.textContent = gameState.combo + 'x';
+            instructionText.innerHTML = `<span class="text-rose-500 font-bold">⏱️ TIME OUT!</span> Too slow!`;
+            setTimeout(nextDanceStep, 1000);
+        }
+
+        function endGame(isVictory) {
+            gameState.isPlaying = false;
+            if (gameState.timer) clearInterval(gameState.timer);
+
+            timingIndicator.classList.add('hidden');
+            teacherMoveName.textContent = "DONE";
+            resetToIdleAnimation();
+            
+            showCustomModal(
+                isVictory ? "STUDIO LEGENDS!" : "SESSION WRAPPED",
+                isVictory ? `Your crew rocked the burgundy dance studio with a phenomenal score of ${gameState.score} points!` : `Great energy in the studio! Final score: ${gameState.score}`,
+                isVictory ? "🏆" : "🔥"
+            );
+            startBtn.innerHTML = '<i class="fa-solid fa-play"></i> Start Session';
+        }
+
+        // Modal Controls
+        function openMovesModal() {
+            document.getElementById('movesModal').classList.remove('hidden');
+        }
+
+        function closeMovesModal() {
+            document.getElementById('movesModal').classList.add('hidden');
+        }
+
+        function showCustomModal(title, desc, icon) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalDesc').textContent = desc;
+            document.getElementById('modalIcon').textContent = icon;
+            document.getElementById('customModal').classList.remove('hidden');
+        }
+
+        function closeCustomModal() {
+            document.getElementById('customModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
